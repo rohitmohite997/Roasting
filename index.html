@@ -1,0 +1,212 @@
+
+ <!DOCTYPE html>
+<html>
+<head>
+  <title>Roast My Class 😈</title>
+
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --fg: #f5f5f5;
+      --primary: #ff3b3b;
+      --secondary: #ffd86b;
+      --btn-bg: #ff3b3b;
+      --btn-fg: #fff;
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.18);
+    }
+
+    body.light {
+      --bg: #f9fafc;
+      --fg: #1b1d23;
+      --primary: #b02a2a;
+      --secondary: #555;
+      --btn-bg: #b02a2a;
+      --btn-fg: #fff;
+      --card-bg: rgba(0, 0, 0, 0.04);
+      --border: rgba(0, 0, 0, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      margin: 0;
+      overflow: hidden;
+      animation: backgroundPulse 12s linear infinite;
+      background-image: radial-gradient(circle at 20% 20%, rgba(255, 59, 59, 0.35), transparent 38%),
+        radial-gradient(circle at 80% 30%, rgba(255, 208, 107, 0.25), transparent 30%),
+        radial-gradient(circle at 40% 80%, rgba(111, 111, 255, 0.25), transparent 35%);
+      background-blend-mode: screen;
+    }
+
+    @keyframes backgroundPulse {
+      0% { background-position: 0% 0%, 100% 0%, 0% 100%; }
+      50% { background-position: 100% 20%, 0% 100%, 100% 0%; }
+      100% { background-position: 0% 0%, 100% 0%, 0% 100%; }
+    }
+
+    .container {
+      width: min(100%, 720px);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: 1px;
+      color: var(--primary);
+    }
+
+    header p {
+      margin: 10px 0 0;
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(10px);
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    select,
+    input {
+      flex: 1 1 220px;
+      min-width: 180px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--fg);
+      padding: 10px 12px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 150ms ease;
+    }
+
+    select:focus,
+    input:focus {
+      border-color: rgba(255, 59, 59, 0.8);
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    button {
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      transition: transform 120ms ease, opacity 120ms ease;
+      box-shadow: 0 10px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, var(--primary), #ff5a5a);
+    }
+
+    button:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    #output {
+      margin-top: 8px;
+      font-size: 1.15rem;
+      color: var(--secondary);
+      min-height: 58px;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 18px;
+      }
+
+      .buttons {
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <header>
+    <h1>🔥 Roast My Class 🔥</h1>
+    <p>(Just for fun 😄)</p>
+  </header>
+
+  <div class="card">
+    <div class="row">
+      <select id="langSelect" aria-label="Language">
+        <option value="hindi">हिन्दी</option>
+        <option value="english">English</option>
+      </select>
+      <input type="text" id="name" placeholder="Enter name">
+    </div>
+
+    <div class="buttons">
+      <button class="primary" onclick="roast()" id="roastBtn">Roast</button>
+      <button onclick="nextRoast()" id="nextBtn">Next roast</button>
+      <button id="copyBtn" onclick="copyRoast()" disabled>Copy</button>
+      <button id="voiceBtn" onclick="speakRoast()" disabled>Voice</button>
+      <button onclick="resetApp()" id="resetBtn">Reset</button>
+      <button id="themeBtn" onclick="toggleTheme()">Light</button>
+    </div>
+
+    <div id="output"></div>
+  </div>
+
+  <div id="historyContainer" class="card">
+    <h2>Roast history</h2>
+    <ul id="historyList"></ul>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
